@@ -44,4 +44,21 @@ cd "Trading Journal Analyszer /trade-journal-learning"   && python -m unittest d
 mirror, report, encrypted learned rules, and security log are generated on first run. See
 `.gitignore`.
 
+## Recovered Vercel journal
+
+`gold-journal-recovery.json` is a JSON export of the browser journal
+(`https://indexhtml-olive-delta.vercel.app/`) taken after a save failed. Its `trades` field is a
+stringified array with base64 screenshots inline. `tools/journal_recovery.py` inspects and converts
+it, and `journal_trades.csv` is the 40 recovered trades in the analyzers' CSV format.
+
+```bash
+python tools/journal_recovery.py check     # validation, anomalies, localStorage cost
+python tools/journal_recovery.py csv       # regenerate journal_trades.csv
+python tools/journal_recovery.py slim      # journal-recovery-slim.json, no screenshots
+python tools/journal_recovery.py restore   # console snippet to merge trades back into the journal
+python -m unittest tools/test_journal_recovery.py
+```
+
+Why the save failed and what still needs updating: [`docs/journal-save-diagnosis.md`](docs/journal-save-diagnosis.md).
+
 These projects are journaling tools, not financial advice.
